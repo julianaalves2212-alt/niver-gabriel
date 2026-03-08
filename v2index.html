@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convite Baby Looney Tunes - Gabriel</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka+One&family=Quicksand:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    
+    <style>
+        :root {
+            --azul-claro: #89CFF0;
+            --amarelo-suave: #FFF9C4;
+            --laranja-bb: #FFD180;
+            --texto: #4A4A4A;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--amarelo-suave);
+            color: var(--texto);
+            text-align: center;
+        }
+
+        .container {
+            max-width: 450px;
+            margin: 0 auto;
+            background: white;
+            min-height: 100vh;
+            box-shadow: 0 0 30px rgba(0,0,0,0.1);
+            padding-bottom: 40px;
+        }
+
+        /* Topo com Vídeo */
+        header {
+            position: relative;
+            height: 320px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            border-bottom: 8px solid var(--laranja-bb);
+            border-bottom-left-radius: 50% 25px;
+            border-bottom-right-radius: 50% 25px;
+        }
+
+        #video-fundo {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            z-index: 1;
+            transform: translate(-50%, -50%);
+            object-fit: cover;
+        }
+
+        .overlay-video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(137, 207, 240, 0.5); /* Filtro azul sobre o vídeo */
+            z-index: 2;
+        }
+
+        header h1, header .subtitulo {
+            position: relative;
+            z-index: 3;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.2rem;
+            margin: 15px 0 5px;
+        }
+
+        /* Foto do Gabriel */
+        .foto-container {
+            margin-top: -50px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .foto-gabriel {
+            width: 190px;
+            height: 190px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 8px solid white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            animation: floating 3s ease-in-out infinite;
+        }
+
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Informações e Botões */
+        .info-caixa {
+            margin: 40px 20px 20px;
+            padding: 20px;
+            background: #f0f9ff;
+            border-radius: 20px;
+            border: 2px dashed var(--azul-claro);
+        }
+
+        .info-item {
+            font-size: 1.1rem;
+            margin: 10px 0;
+            display: block;
+        }
+
+        .btn {
+            display: block;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            padding: 18px;
+            border-radius: 50px;
+            margin: 15px 25px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            font-size: 1.1rem;
+        }
+
+        .btn-whats { background-color: #25D366; }
+        .btn-mapa { background-color: #4285F4; }
+
+        .footer-decor {
+            width: 120px;
+            margin-top: 20px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <video autoplay muted loop playsinline id="video-fundo">
+            <source src="video.mp4" type="video/mp4">
+        </video>
+        
+        <div class="overlay-video"></div>
+        
+        <h1 class="animate__animated animate__fadeInDown">O 1º Aninho do Gabriel!</h1>
+        <p class="subtitulo animate__animated animate__fadeInUp">"O que é que há, velhinho? Tem festa!"</p>
+    </header>
+
+    <div class="foto-container animate__animated animate__zoomIn">
+        <img src="https://i.ibb.co/K4zQVb0/Whats-App-Image-2026-03-07-at-07-26-54.jpg" alt="Gabriel" class="foto-gabriel">
+    </div>
+
+    <section class="info-caixa">
+        <span class="info-item">📅 <strong>Data:</strong> [DIA] de [MÊS]</span>
+        <span class="info-item">🕒 <strong>Horário:</strong> 16h00</span>
+        <span class="info-item">📍 <strong>Local:</strong> [NOME DO LOCAL]</span>
+    </section>
+
+    <a href="https://wa.me/5511999999999?text=Olá! Confirmo minha presença no aniversário do Gabriel!" target="_blank" class="btn btn-whats">
+        ✅ Confirmar Presença
+    </a>
+
+    <a href="https://goo.gl/maps/seulink" target="_blank" class="btn btn-mapa">
+        📍 Ver Local no Mapa
+    </a>
+
+    <img src="https://i.pinimg.com/originals/f3/95/9d/f3959d57a3e7552599725f0e1378f886.png" alt="Baby Looney Tunes" class="footer-decor">
+</div>
+
+</body>
+</html>
